@@ -15,12 +15,14 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      -       - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.35.x"
           channel: stable
 
       - run: flutter create . --platforms=android --project-name persian_subtitle --org com.example
+
+      - name: Add internet permission
+        run: sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <application#' android/app/src/main/AndroidManifest.xml
 
       - run: flutter pub get
 
